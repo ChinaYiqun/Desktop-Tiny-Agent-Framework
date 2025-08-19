@@ -1,0 +1,55 @@
+# Desktop Tiny Agent 配置文件
+# 这是一个示例配置文件，展示了所有可用的配置选项
+
+# 基本配置
+name: "My Desktop Agent"
+version: "0.1.0"
+
+# 日志配置
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/agent.log"  # 日志文件路径，null表示不记录到文件
+  max_size: "10MB"  # 日志文件最大大小
+  backup_count: 5   # 保留的日志文件数量
+
+# 插件配置
+plugins:
+  # 系统监控插件配置
+  system_monitor:
+    monitor_interval: 10  # 监控间隔（秒）
+    log_metrics: true     # 是否记录监控指标
+    alert_thresholds:
+      cpu_percent: 80     # CPU使用率告警阈值
+      memory_percent: 85  # 内存使用率告警阈值
+      disk_percent: 90    # 磁盘使用率告警阈值
+  
+  # 文件管理插件配置
+  file_manager:
+    default_backup_dir: "backups"  # 默认备份目录
+    max_file_size: 104857600       # 最大文件大小（100MB）
+    enable_logging: true           # 是否启用操作日志
+
+# 任务配置
+tasks:
+  max_workers: 4           # 最大工作线程数
+  default_timeout: 300     # 默认任务超时时间（秒）
+  max_retries: 3           # 最大重试次数
+
+# 系统配置
+system:
+  auto_start: false        # 是否自动启动
+  check_updates: true      # 是否检查更新
+  plugin_auto_reload: false # 是否自动重新加载插件
+
+# 安全配置
+security:
+  allowed_plugins: []      # 允许加载的插件列表（空表示允许所有）
+  blocked_plugins: []      # 阻止加载的插件列表
+  require_authentication: false # 是否需要身份验证
+
+# 自定义配置（可以根据需要添加）
+custom:
+  data_dir: "data"         # 数据目录
+  temp_dir: "temp"         # 临时文件目录
+  max_log_files: 100       # 最大日志文件数量

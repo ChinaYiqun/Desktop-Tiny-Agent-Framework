@@ -1,0 +1,386 @@
+# Desktop Tiny Agent 高级配置文件
+# 展示所有创新功能的使用方法
+
+agent:
+  name: "智能桌面代理"
+  version: "2.0.0"
+  log_level: "INFO"
+  plugins_dir: "./plugins"
+  
+  # AI 增强功能配置
+  ai:
+    enabled: true
+    openai_api_key: "${OPENAI_API_KEY}"  # 从环境变量读取
+    model_name: "gpt-4"
+    max_tokens: 1000
+    temperature: 0.3
+    
+    # 智能推荐配置
+    recommendations:
+      enable_time_based: true
+      enable_history_based: true
+      enable_system_based: true
+      max_recommendations: 10
+    
+    # 自然语言解析配置
+    natural_language:
+      enable_pattern_matching: true
+      enable_ai_parsing: true
+      confidence_threshold: 0.7
+
+# 高级任务调度器配置
+scheduler:
+  max_workers: 8
+  max_concurrent_tasks: 20
+  enable_resource_optimization: true
+  enable_ai_optimization: true
+  
+  # 任务优先级配置
+  priorities:
+    critical: 0
+    high: 1
+    normal: 2
+    low: 3
+    idle: 4
+  
+  # 资源监控配置
+  resource_monitoring:
+    cpu_threshold: 80
+    memory_threshold: 85
+    disk_threshold: 90
+    check_interval: 5  # 秒
+  
+  # 任务依赖管理
+  dependency_management:
+    enable_circular_detection: true
+    enable_auto_resolution: true
+    max_dependency_depth: 10
+
+# Web 管理界面配置
+web:
+  enabled: true
+  host: "0.0.0.0"
+  port: 5000
+  secret_key: "${WEB_SECRET_KEY}"
+  debug: false
+  
+  # 实时更新配置
+  realtime:
+    update_interval: 2  # 秒
+    enable_websocket: true
+    max_connections: 100
+  
+  # 安全配置
+  security:
+    enable_cors: true
+    enable_rate_limiting: true
+    max_requests_per_minute: 100
+
+# 插件市场配置
+marketplace:
+  enabled: true
+  url: "https://api.desktop-tiny-agent.com"
+  local_repository: "~/.desktop-tiny-agent/plugins"
+  
+  # 插件管理配置
+  plugin_management:
+    enable_auto_update: true
+    update_check_interval: 3600  # 秒
+    enable_dependency_resolution: true
+    enable_version_conflict_resolution: true
+  
+  # 安全配置
+  security:
+    enable_checksum_verification: true
+    enable_signature_verification: true
+    trusted_publishers: ["desktop-tiny-agent-team", "verified-contributors"]
+
+# 监控和指标配置
+monitoring:
+  enabled: true
+  
+  # Prometheus 指标
+  prometheus:
+    enabled: true
+    port: 9090
+    metrics_path: "/metrics"
+  
+  # Grafana 集成
+  grafana:
+    enabled: true
+    url: "http://localhost:3000"
+    api_key: "${GRAFANA_API_KEY}"
+    dashboard_auto_create: true
+  
+  # 性能监控
+  performance:
+    enable_task_timing: true
+    enable_resource_tracking: true
+    enable_error_tracking: true
+    retention_days: 30
+
+# 消息队列配置
+message_queue:
+  enabled: true
+  
+  # Redis 配置
+  redis:
+    host: "localhost"
+    port: 6379
+    password: "${REDIS_PASSWORD}"
+    database: 0
+  
+  # Celery 配置
+  celery:
+    broker_url: "redis://localhost:6379/0"
+    result_backend: "redis://localhost:6379/0"
+    task_serializer: "json"
+    result_serializer: "json"
+    accept_content: ["json"]
+    timezone: "UTC"
+    enable_utc: true
+
+# 分布式执行配置
+distributed:
+  enabled: false
+  
+  # 节点配置
+  nodes:
+    - name: "node-1"
+      host: "192.168.1.100"
+      port: 5001
+      max_workers: 4
+    - name: "node-2"
+      host: "192.168.1.101"
+      port: 5001
+      max_workers: 4
+  
+  # 负载均衡配置
+  load_balancing:
+    strategy: "round_robin"  # round_robin, least_connections, weighted
+    health_check_interval: 30
+    failover_enabled: true
+
+# 插件配置
+plugins:
+  # 文件管理插件
+  file_manager:
+    enabled: true
+    watch_dirs: ["~/Documents", "~/Downloads", "~/Desktop"]
+    auto_backup: true
+    backup_retention_days: 30
+    enable_file_analysis: true
+    
+    # 智能文件整理
+    smart_organization:
+      enabled: true
+      organize_by_type: true
+      organize_by_date: true
+      organize_by_project: true
+      auto_cleanup: true
+  
+  # 系统监控插件
+  system_monitor:
+    enabled: true
+    interval: 30  # 秒
+    metrics: ["cpu", "memory", "disk", "network", "processes"]
+    
+    # 智能告警
+    alerts:
+      enabled: true
+      cpu_threshold: 90
+      memory_threshold: 85
+      disk_threshold: 90
+      notification_methods: ["web", "email", "slack"]
+    
+    # 性能分析
+    performance_analysis:
+      enabled: true
+      enable_trend_analysis: true
+      enable_prediction: true
+      enable_optimization_suggestions: true
+  
+  # 网络管理插件
+  network_manager:
+    enabled: true
+    monitor_connections: true
+    bandwidth_monitoring: true
+    security_scanning: true
+    
+    # 智能网络优化
+    optimization:
+      enable_qos: true
+      enable_bandwidth_management: true
+      enable_connection_pooling: true
+  
+  # 自动化工作流插件
+  workflow_automation:
+    enabled: true
+    enable_visual_editor: true
+    enable_conditional_logic: true
+    enable_error_handling: true
+    
+    # 工作流模板
+    templates:
+      - name: "daily_backup"
+        description: "每日备份工作流"
+        triggers: ["daily", "9:00"]
+        steps:
+          - name: "check_disk_space"
+            action: "system_monitor.check_disk"
+          - name: "backup_important_files"
+            action: "file_manager.backup_files"
+            condition: "disk_space > 20%"
+          - name: "cleanup_old_backups"
+            action: "file_manager.cleanup_backups"
+            condition: "backup_count > 10"
+
+# 任务配置
+tasks:
+  default_timeout: 300  # 秒
+  max_concurrent: 10
+  retry_count: 3
+  retry_delay: 5  # 秒
+  
+  # 任务模板
+  templates:
+    - name: "system_health_check"
+      description: "系统健康检查"
+      priority: "high"
+      timeout: 60
+      steps:
+        - "system_monitor.check_cpu"
+        - "system_monitor.check_memory"
+        - "system_monitor.check_disk"
+        - "system_monitor.check_network"
+    
+    - name: "file_cleanup"
+      description: "文件清理任务"
+      priority: "normal"
+      timeout: 180
+      steps:
+        - "file_manager.organize_files"
+        - "file_manager.cleanup_temp_files"
+        - "file_manager.optimize_storage"
+
+# 通知配置
+notifications:
+  enabled: true
+  
+  # 通知渠道
+  channels:
+    web:
+      enabled: true
+      url: "http://localhost:5000/notifications"
+    
+    email:
+      enabled: false
+      smtp_server: "smtp.gmail.com"
+      smtp_port: 587
+      username: "${EMAIL_USERNAME}"
+      password: "${EMAIL_PASSWORD}"
+    
+    slack:
+      enabled: false
+      webhook_url: "${SLACK_WEBHOOK_URL}"
+    
+    telegram:
+      enabled: false
+      bot_token: "${TELEGRAM_BOT_TOKEN}"
+      chat_id: "${TELEGRAM_CHAT_ID}"
+  
+  # 通知规则
+  rules:
+    - name: "high_cpu_usage"
+      condition: "cpu_usage > 90%"
+      channels: ["web", "email"]
+      cooldown: 300  # 秒
+    
+    - name: "disk_space_low"
+      condition: "disk_usage > 95%"
+      channels: ["web", "email", "slack"]
+      cooldown: 600  # 秒
+    
+    - name: "task_failure"
+      condition: "task_status == 'failed'"
+      channels: ["web", "email"]
+      cooldown: 60  # 秒
+
+# 安全配置
+security:
+  # 认证配置
+  authentication:
+    enabled: true
+    method: "jwt"  # jwt, oauth2, api_key
+    jwt_secret: "${JWT_SECRET}"
+    jwt_expiry: 3600  # 秒
+  
+  # 授权配置
+  authorization:
+    enabled: true
+    default_role: "user"
+    roles:
+      admin:
+        permissions: ["*"]
+      user:
+        permissions: ["read", "execute", "monitor"]
+      guest:
+        permissions: ["read"]
+  
+  # 审计日志
+  audit:
+    enabled: true
+    log_all_actions: true
+    retention_days: 90
+    sensitive_fields: ["password", "api_key", "token"]
+
+# 备份和恢复配置
+backup:
+  enabled: true
+  
+  # 自动备份
+  auto_backup:
+    enabled: true
+    interval: 86400  # 24小时
+    retention_count: 7
+  
+  # 备份存储
+  storage:
+    type: "local"  # local, s3, ftp
+    path: "~/.desktop-tiny-agent/backups"
+    
+    # S3 配置（如果使用 S3）
+    s3:
+      bucket: "desktop-tiny-agent-backups"
+      region: "us-east-1"
+      access_key: "${AWS_ACCESS_KEY}"
+      secret_key: "${AWS_SECRET_KEY}"
+  
+  # 备份内容
+  content:
+    - "config"
+    - "plugins"
+    - "logs"
+    - "data"
+
+# 开发模式配置
+development:
+  enabled: false
+  
+  # 调试配置
+  debug:
+    enable_logging: true
+    enable_profiling: true
+    enable_tracing: true
+  
+  # 测试配置
+  testing:
+    enable_mock_plugins: true
+    enable_test_data: true
+    enable_coverage: true
+  
+  # 热重载配置
+  hot_reload:
+    enabled: true
+    watch_dirs: ["src", "plugins"]
+    reload_on_change: true
