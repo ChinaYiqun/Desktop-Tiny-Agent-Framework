@@ -474,6 +474,39 @@ class TaskScheduler:
                 await asyncio.sleep(5)
         
         self.logger.debug("调度循环停止")
+
+    # 兼容接口：为上层提供显式的异步方法名
+    async def start_async(self) -> bool:
+        return await self.start()
+
+    async def stop_async(self) -> bool:
+        return await self.stop()
+
+    # 提供与 Agent 期望一致的同步/异步包装接口
+    def start_sync(self) -> bool:
+        """同步方式启动（供外层包装调用）"""
+        try:
+            asyncio.run(self.start())
+            return True
+        except RuntimeError:
+            # 已在事件循环内时使用创建任务的方式
+            loop = asyncio.get_event_loop()
+            loop.create_task(self.start())
+            return True
+        except Exception:
+            return False
+
+    def stop_sync(self) -> bool:
+        """同步方式停止（供外层包装调用）"""
+        try:
+            asyncio.run(self.stop())
+            return True
+        except RuntimeError:
+            loop = asyncio.get_event_loop()
+            loop.create_task(self.stop())
+            return True
+        except Exception:
+            return False
     
     def _parse_schedule(self, schedule: str) -> Optional[datetime]:
         """

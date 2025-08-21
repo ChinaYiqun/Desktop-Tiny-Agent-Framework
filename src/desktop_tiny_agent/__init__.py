@@ -11,11 +11,14 @@ __email__ = "team@desktop-tiny-agent.com"
 from .core.agent import Agent
 from .core.plugin import Plugin, PluginManager
 from .core.task import Task, TaskScheduler
-from .core.config import Config, ConfigManager
+from .core.config import AgentConfig, ConfigManager
 from .utils.logger import Logger
 from .utils.error_handler import ErrorHandler, error_handler, retry, async_retry, ErrorType, RetryStrategy
 from .utils.config_validator import ConfigValidator, ConfigSanitizer, config_validator, config_sanitizer
 from .types import *
+
+# 为向后兼容保留别名
+Config = AgentConfig
 
 __all__ = [
     "Agent",

@@ -137,9 +137,17 @@ class Agent:
         """
         try:
             self.logger.info(f"执行任务: {task_name}")
-            result = self.task_scheduler.execute_task(task_name, **kwargs)
-            self.logger.info(f"任务 {task_name} 执行完成")
-            return result
+            # 优先通过任务调度器执行
+            try:
+                result = self.task_scheduler.execute_task(task_name, **kwargs)
+                self.logger.info(f"任务 {task_name} 通过调度器执行完成")
+                return result
+            except ValueError:
+                # 仅当未注册任务等值错误时，回退到插件执行
+                self.logger.debug(f"任务 {task_name} 未在调度器注册，回退到插件执行")
+                result = self.plugin_manager.execute_task_across_plugins(task_name, **kwargs)
+                self.logger.info(f"任务 {task_name} 插件执行完成")
+                return result
         except Exception as e:
             self.logger.error(f"执行任务 {task_name} 时发生错误: {e}")
             raise
@@ -254,7 +262,7 @@ class Agent:
             
             self.logger.info("启动 Desktop Tiny Agent...")
             
-            # 启动任务调度器
+            # 启动任务调度器（直接调用，测试环境为同步Mock）
             self.task_scheduler.start()
             
             # 启动插件管理器

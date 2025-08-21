@@ -176,8 +176,21 @@ class PluginManager:
                 self.logger.warning(f"插件 {plugin_name} 已经加载")
                 return True
             
-            # 尝试从不同位置加载插件
-            plugin_class = self._find_plugin_class(plugin_name)
+            plugin_class: Optional[Type[Plugin]] = None
+            plugin_path = Path(plugin_name)
+            
+            # 1) 如果传入的是文件路径，优先从文件加载
+            if plugin_path.exists() and plugin_path.is_file():
+                plugin_class = self._load_plugin_from_file(plugin_path)
+                if plugin_class:
+                    # 记录路径，键使用插件声明名或文件名
+                    declared_name = getattr(plugin_class, 'name', plugin_path.stem)
+                    self._plugin_paths[declared_name] = plugin_path
+                    plugin_name = declared_name
+            
+            # 2) 否则尝试从不同位置加载插件
+            if plugin_class is None:
+                plugin_class = self._find_plugin_class(plugin_name)
             if not plugin_class:
                 self.logger.error(f"找不到插件: {plugin_name}")
                 return False
@@ -227,14 +240,36 @@ class PluginManager:
                 continue
             
             try:
-                plugin_name = plugin_file.stem
-                if self.load_plugin(plugin_name):
-                    loaded_plugins.append(plugin_name)
-                    self._plugin_paths[plugin_name] = plugin_file
+                # 直接使用路径加载，确保任意目录下的插件可被加载
+                if self.load_plugin(str(plugin_file)):
+                    # 取已注册键名
+                    registered_name = None
+                    for name, path in self._plugin_paths.items():
+                        if path == plugin_file:
+                            registered_name = name
+                            break
+                    loaded_plugins.append(registered_name or plugin_file.stem)
             except Exception as e:
                 self.logger.error(f"加载插件文件 {plugin_file} 时发生错误: {e}")
         
         return loaded_plugins
+
+    def get_loaded_plugins(self) -> List[Plugin]:
+        """返回已加载的插件实例列表"""
+        return list(self._plugins.values())
+
+    def execute_task_across_plugins(self, task_name: str, **kwargs) -> Any:
+        """
+        在所有已加载插件中尝试执行任务，返回首个非 None 的结果；若均无结果则返回 None
+        """
+        for plugin in self._plugins.values():
+            try:
+                result = plugin.execute(task_name, **kwargs)
+                if result is not None:
+                    return result
+            except Exception as e:
+                self.logger.error(f"插件 {plugin.name} 执行任务 {task_name} 出错: {e}")
+        return None
     
     def unload_plugin(self, plugin_name: str) -> bool:
         """
@@ -355,6 +390,10 @@ class PluginManager:
             self.logger.error(f"启动插件管理器时发生错误: {e}")
             return False
     
+    async def start_async(self) -> bool:
+        """异步启动插件管理器（与测试用例接口一致）"""
+        return self.start()
+    
     def stop(self) -> bool:
         """
         停止插件管理器
@@ -383,6 +422,10 @@ class PluginManager:
         except Exception as e:
             self.logger.error(f"停止插件管理器时发生错误: {e}")
             return False
+    
+    async def stop_async(self) -> bool:
+        """异步停止插件管理器（与测试用例接口一致）"""
+        return self.stop()
     
     def _find_plugin_class(self, plugin_name: str) -> Optional[Type[Plugin]]:
         """
