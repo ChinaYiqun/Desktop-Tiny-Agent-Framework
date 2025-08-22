@@ -87,12 +87,25 @@ def main():
         except Exception as e:
             print(f"❌ 执行任务失败: {e}")
         
-        # 调度任务
+        # 调度任务（为演示先注册一个可调度的任务）
         print("\n8. 调度任务...")
-        if agent.schedule_task("get_system_info", "10s"):
-            print("✅ 系统信息任务已调度，10秒后执行")
-        else:
-            print("❌ 任务调度失败")
+        try:
+            def scheduled_system_info():
+                return agent.plugin_manager.execute_plugin_task("system_monitor", "get_system_info")
+
+            # 注册任务
+            agent.task_scheduler.register_task(
+                name="scheduled_system_info",
+                function=scheduled_system_info
+            )
+
+            # 使用秒数或 m/h/d 的简化格式；此处 10 表示 10 秒后
+            if agent.schedule_task("scheduled_system_info", "10"):
+                print("✅ 系统信息任务已调度，10秒后执行")
+            else:
+                print("❌ 任务调度失败")
+        except Exception as e:
+            print(f"❌ 注册或调度任务失败: {e}")
         
         # 等待一段时间
         print("\n9. 等待调度任务执行...")
@@ -134,12 +147,12 @@ def async_example():
             # 加载插件
             agent.load_plugin("system_monitor")
             
-            # 启动代理
-            await agent.start()
+            # 启动代理（使用异步接口）
+            await agent.start_async()
             
             # 异步执行任务
             print("异步执行系统监控任务...")
-            system_info = await agent.execute_task("get_system_info")
+            system_info = await agent.execute_task_async("get_system_info")
             print(f"系统信息: {system_info}")
             
             # 等待一段时间

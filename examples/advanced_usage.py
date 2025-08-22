@@ -249,17 +249,32 @@ async def demo_async_features():
     if success:
         print("✅ 代理启动成功")
         
-        # 异步执行任务
+        # 为异步演示注册并执行一个真实可用的任务
         print("\n🎯 异步执行任务...")
+        def list_dir_here(path: str = "."):
+            # 通过插件管理器在已加载插件中查找任务
+            return agent.plugin_manager.execute_task_across_plugins("list_directory", path=path)
+
+        # 注册任务，名称与执行时保持一致
+        try:
+            agent.task_scheduler.register_task(name="list_directory", function=list_dir_here)
+        except Exception:
+            pass
+
         result = await agent.execute_task_async("list_directory", path=".")
         print(f"  任务结果: {result}")
         
-        # 异步调度任务
+        # 异步调度任务（注册可用任务并使用简化 schedule 格式，如 '300' 表示300秒）
         print("\n⏰ 异步调度任务...")
-        success = await agent.schedule_task_async(
-            "system_health_check",
-            "*/5 * * * *"  # 每5分钟执行一次
-        )
+        def get_sys_info():
+            return agent.plugin_manager.execute_plugin_task("system_monitor", "get_system_info")
+
+        try:
+            agent.task_scheduler.register_task(name="get_system_info", function=get_sys_info)
+        except Exception:
+            pass
+
+        success = await agent.schedule_task_async("get_system_info", "300")
         print(f"  任务调度: {'✅ 成功' if success else '❌ 失败'}")
         
         # 异步停止代理
