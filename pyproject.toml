@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "desktop-tiny-agent"
-version = "0.1.0"
+version = "2.0.0"
 description = "一个轻量级、模块化的桌面智能代理框架"
 readme = "README.md"
 license = {text = "MIT"}

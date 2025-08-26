@@ -1,0 +1,41 @@
+# Desktop Tiny Agent 环境变量配置文件模板
+# 复制此文件为 .env 并填入实际值
+
+# OpenAI API 配置
+OPENAI_API_KEY=your_openai_api_key_here
+
+# Web 服务配置
+WEB_SECRET_KEY=your_web_secret_key_here
+
+# JWT 配置
+JWT_SECRET=your_jwt_secret_key_here
+
+# Redis 配置
+REDIS_PASSWORD=your_redis_password_here
+
+# Grafana 配置
+GRAFANA_API_KEY=your_grafana_api_key_here
+
+# 邮件通知配置
+EMAIL_USERNAME=your_email_username_here
+EMAIL_PASSWORD=your_email_password_here
+
+# Slack 通知配置
+SLACK_WEBHOOK_URL=your_slack_webhook_url_here
+
+# Telegram 通知配置
+TELEGRAM_BOT_TOKEN=your_telegram_bot_token_here
+TELEGRAM_CHAT_ID=your_telegram_chat_id_here
+
+# AWS S3 备份配置
+AWS_ACCESS_KEY=your_aws_access_key_here
+AWS_SECRET_KEY=your_aws_secret_key_here
+
+# 数据库配置（如果使用）
+DATABASE_URL=sqlite:///./desktop_tiny_agent.db
+
+# 日志级别
+LOG_LEVEL=INFO
+
+# 开发模式
+DEBUG=false

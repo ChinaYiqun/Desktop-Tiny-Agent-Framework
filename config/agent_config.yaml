@@ -3,7 +3,7 @@
 
 # 基本配置
 name: "My Desktop Agent"
-version: "0.1.0"
+version: "2.0.0"  # 更新版本号以匹配项目版本
 
 # 日志配置
 logging:
@@ -17,6 +17,7 @@ logging:
 plugins:
   # 系统监控插件配置
   system_monitor:
+    enabled: true  # 添加启用开关
     monitor_interval: 10  # 监控间隔（秒）
     log_metrics: true     # 是否记录监控指标
     alert_thresholds:
@@ -26,6 +27,7 @@ plugins:
   
   # 文件管理插件配置
   file_manager:
+    enabled: true  # 添加启用开关
     default_backup_dir: "backups"  # 默认备份目录
     max_file_size: 104857600       # 最大文件大小（100MB）
     enable_logging: true           # 是否启用操作日志
@@ -35,21 +37,38 @@ tasks:
   max_workers: 4           # 最大工作线程数
   default_timeout: 300     # 默认任务超时时间（秒）
   max_retries: 3           # 最大重试次数
+  max_concurrent: 10       # 添加最大并发任务数
 
 # 系统配置
 system:
   auto_start: false        # 是否自动启动
   check_updates: true      # 是否检查更新
   plugin_auto_reload: false # 是否自动重新加载插件
+  data_dir: "data"         # 数据目录
+  temp_dir: "temp"         # 临时文件目录
 
 # 安全配置
 security:
   allowed_plugins: []      # 允许加载的插件列表（空表示允许所有）
   blocked_plugins: []      # 阻止加载的插件列表
   require_authentication: false # 是否需要身份验证
+  jwt_secret: "${JWT_SECRET}"  # JWT密钥
+  jwt_expiry: 3600        # JWT过期时间（秒）
+
+# Web界面配置
+web:
+  enabled: true            # 是否启用Web界面
+  host: "127.0.0.1"       # Web服务监听地址
+  port: 5000              # Web服务端口
+  debug: false            # 调试模式
+
+# 通知配置
+notifications:
+  enabled: true            # 是否启用通知
+  channels: ["web"]        # 通知渠道
 
 # 自定义配置（可以根据需要添加）
 custom:
-  data_dir: "data"         # 数据目录
-  temp_dir: "temp"         # 临时文件目录
   max_log_files: 100       # 最大日志文件数量
+  enable_metrics: true     # 是否启用指标收集
+  metrics_retention_days: 30  # 指标保留天数
